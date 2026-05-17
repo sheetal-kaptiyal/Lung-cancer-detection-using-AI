@@ -1,64 +1,26 @@
-import type { RiskLevel } from '@/schemas/prediction';
-import { cn } from '@/lib/utils';
-
 interface RiskBadgeProps {
-    riskLevel: RiskLevel;
-    className?: string;
+    riskLevel?: string;
 }
 
-/**
- * Risk Badge Component
- * 
- * Color-coded risk levels with accessible, muted tones.
- * NO GLASSMORPHISM - solid backgrounds only.
- * 
- * - LOW: Muted green
- * - MEDIUM: Muted amber
- * - HIGH: Muted red
- * - INCONCLUSIVE: Gray
- */
+const RiskBadge = ({ riskLevel }: RiskBadgeProps) => {
 
-const RiskBadge: React.FC<RiskBadgeProps> = ({ riskLevel, className }) => {
-    const configs = {
-        LOW: {
-            bg: 'bg-risk-low-bg',
-            text: 'text-risk-low-text',
-            border: 'border-risk-low-border',
-            label: 'Low Risk',
-        },
-        MEDIUM: {
-            bg: 'bg-risk-medium-bg',
-            text: 'text-risk-medium-text',
-            border: 'border-risk-medium-border',
-            label: 'Medium Risk',
-        },
-        HIGH: {
-            bg: 'bg-risk-high-bg',
-            text: 'text-risk-high-text',
-            border: 'border-risk-high-border',
-            label: 'High Risk',
-        },
-        INCONCLUSIVE: {
-            bg: 'bg-risk-inconclusive-bg',
-            text: 'text-risk-inconclusive-text',
-            border: 'border-risk-inconclusive-border',
-            label: 'Inconclusive',
-        },
+    const safeRisk = riskLevel || "LOW";
+
+    const riskStyles: Record<string, string> = {
+        LOW: "bg-green-100 text-green-800",
+        MEDIUM: "bg-yellow-100 text-yellow-800",
+        HIGH: "bg-red-100 text-red-800"
     };
 
-    const config = configs[riskLevel];
+    const style =
+        riskStyles[safeRisk] ||
+        "bg-gray-100 text-gray-800";
 
     return (
         <span
-            className={cn(
-                'inline-flex items-center px-4 py-2 rounded-lg border-2 font-semibold text-sm',
-                config.bg,
-                config.text,
-                config.border,
-                className
-            )}
+            className={`px-3 py-1 rounded-full text-sm font-medium rounded ${style}`}
         >
-            {config.label}
+            {safeRisk} RISK
         </span>
     );
 };

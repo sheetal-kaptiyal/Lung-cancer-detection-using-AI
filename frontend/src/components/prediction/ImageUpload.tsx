@@ -103,7 +103,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({ onFileSelect, selectedFile })
                         ref={fileInputRef}
                         type="file"
                         className="hidden"
-                        accept="image/jpeg,image/jpg,image/png,.dcm"
+                        accept="image/jpeg,image/jpg,image/png,.dcm,.nii,.nii.gz"
                         onChange={handleChange}
                     />
                 </div>

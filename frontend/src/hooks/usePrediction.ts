@@ -1,26 +1,60 @@
 import { useMutation } from '@tanstack/react-query';
-import { createPrediction } from '@/services/predictionService';
-import type { PredictionRequest, PredictionResponse } from '@/schemas/prediction';
+import axios from 'axios';
 
-/**
- * Prediction Hook
- * 
- * Manages prediction state and API calls using React Query.
- */
+const API_URL = 'http://127.0.0.1:8000/api/v1';
 
 export const usePrediction = () => {
-    const mutation = useMutation<PredictionResponse, Error, PredictionRequest>({
-        mutationFn: createPrediction,
+
+    const mutation = useMutation({
+
+        mutationFn: async (data: {
+            external_ref: string;
+            file: File;
+            model_type: string;
+        }) => {
+
+            const formData = new FormData();
+
+            formData.append(
+                'external_ref',
+                data.external_ref
+            );
+
+            formData.append(
+                'file',
+                data.file
+            );
+
+            formData.append(
+                'model_type',
+                data.model_type
+            );
+
+            console.log('SENDING TO BACKEND...');
+
+            const response = await axios.post(
+                `${API_URL}/predict`,
+                formData,
+                {
+                    headers: {
+                        'Content-Type': 'multipart/form-data'
+                    }
+                }
+            );
+
+            console.log(
+                'REAL BACKEND RESPONSE:',
+                response.data
+            );
+
+            // RETURN REAL RESPONSE
+            return response.data;
+        }
     });
 
     return {
-        predict: mutation.mutate,
         predictAsync: mutation.mutateAsync,
         isLoading: mutation.isPending,
-        isSuccess: mutation.isSuccess,
-        isError: mutation.isError,
-        error: mutation.error,
-        data: mutation.data,
-        reset: mutation.reset,
+        error: mutation.error
     };
 };

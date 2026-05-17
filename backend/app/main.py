@@ -1,21 +1,47 @@
 from fastapi import FastAPI
-from app.core.config import settings
+from fastapi.middleware.cors import CORSMiddleware
+
 from app.api import api_router
-from app.db.session import engine
-from app.db import models
 
-# Create DB tables
-models.Base.metadata.create_all(bind=engine)
+app = FastAPI(
+    title="Lung Cancer Detection API",
+    version="1.0.0"
+)
 
-app = FastAPI(title=settings.PROJECT_NAME, version=settings.VERSION)
+# =========================================
+# CORS FIX
+# =========================================
 
-from app.api.error_handlers import app_exception_handler
-from app.core.exceptions import AppException
+app.add_middleware(
+    CORSMiddleware,
 
-app.add_exception_handler(AppException, app_exception_handler)
+    allow_origins=[
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        "http://localhost:3001",
+        "http://127.0.0.1:3001",
+    ],
 
-app.include_router(api_router, prefix=settings.API_V1_STR)
+    allow_credentials=True,
+
+    allow_methods=["*"],
+
+    allow_headers=["*"],
+)
+
+# =========================================
+# ROUTES
+# =========================================
+
+app.include_router(
+    api_router,
+    prefix="/api/v1"
+)
+
 
 @app.get("/")
 def root():
-    return {"message": "Welcome to the Lung Cancer Detection API"}
+
+    return {
+        "message": "Lung Cancer Detection API Running"
+    }

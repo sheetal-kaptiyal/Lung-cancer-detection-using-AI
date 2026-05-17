@@ -50,9 +50,9 @@ class ModelRegistry:
                         in_channels=1,
                         num_classes=1,
                         cnn_feature_dim=512,
-                        rnn_hidden_dim=256,
+                        rnn_hidden=256,
                         vit_hidden_dim=512,
-                        max_depth=128
+                        depth=128
                     )
                     
                     # Try to load weights

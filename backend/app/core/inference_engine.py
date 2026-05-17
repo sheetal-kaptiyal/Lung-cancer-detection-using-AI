@@ -1,4 +1,5 @@
 import time
+import torch
 from typing import Dict, Any, Optional
 from app.core.model_registry import model_registry
 from app.core.logger import logger
@@ -25,8 +26,11 @@ class InferenceEngine:
             # time.sleep(0.1) 
             self._check_timeout(start_time)
             
-            # prediction = model.predict(image_data)
-            return 0.85 # Mock probability
+            with torch.no_grad():
+                out = model(image_data)
+                # Apply sigmoid to get probability for single logit output
+                prob = torch.sigmoid(out)[0, 0].item()
+            return prob
         except Exception as e:
             if isinstance(e, InferenceError): raise e
             raise InferenceError(f"Binary inference failed: {str(e)}")

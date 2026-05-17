@@ -13,11 +13,11 @@ class RiskEngine:
             return "Inconclusive"
             
         if probability < 0.3:
-            return "Low Risk"
+            return "Low"
         elif probability < 0.7:
-            return "Medium Risk"
+            return "Medium"
         else:
-            return "High Risk"
+            return "High"
 
     @staticmethod
     def determine_stage(vit_output: Dict) -> str:
